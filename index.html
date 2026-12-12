@@ -92,7 +92,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
-.how{position:relative;height:320vh;background:var(--bg)}
+.how{position:relative;height:210vh;background:var(--bg)}
 .how .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:68px}
 .how .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .how h2{margin-bottom:20px;font-size:clamp(26px,3.4vw,40px)}
@@ -101,11 +101,11 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .steps li b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
 .steps li.on{background:var(--bg2);border-color:var(--acc);color:#d7ddd8}
 .steps li.on b{color:var(--acc)}
-.body{position:relative;justify-self:center;width:min(420px,100%)}
-.body svg{width:100%;height:auto;display:block;max-height:78svh}
+.body{position:relative;justify-self:center;width:min(460px,100%)}
+.body svg{width:100%;height:auto;display:block;max-height:80svh;border-radius:28px;background:#0b0d0c;box-shadow:0 40px 80px #0008}
 .bar{height:4px;background:var(--line);border-radius:4px;margin-top:22px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc)}
-@media(max-width:860px){.how .wrap{grid-template-columns:1fr;gap:10px}.body{width:min(250px,64vw);order:-1}.body svg{max-height:40svh}.how h2{font-size:24px;margin-bottom:12px}.steps li{padding:10px 14px;font-size:14px}.steps li:not(.on){display:none}}
+@media(max-width:860px){.how .wrap{grid-template-columns:1fr;gap:10px}.body{width:min(280px,70vw);order:-1}.body svg{max-height:40svh}.how h2{font-size:24px;margin-bottom:12px}.steps li{padding:10px 14px;font-size:14px}.steps li:not(.on){display:none}}
 </style>
 <section class="how" id="how">
   <div class="stick"><div class="wrap">
@@ -121,19 +121,15 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
       <div class="bar"><i id="bar"></i></div>
     </div>
     <div class="body">
-      <svg viewBox="0 0 300 430" aria-label="Схема: ладони массажиста проходят по спине">
+      <svg viewBox="0 0 1152 1440" aria-label="Мускулистая спина: свет ладони проходит вдоль позвоночника и по плечам">
         <defs>
-          <radialGradient id="glow"><stop offset="0" stop-color="#e9a27c" stop-opacity=".9"/><stop offset="1" stop-color="#e9a27c" stop-opacity="0"/></radialGradient>
-          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3430"/><stop offset="1" stop-color="#1c2320"/></linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="38"/></filter>
+          <mask id="lit"><rect width="1152" height="1440" fill="#000"/><path id="trail" d="M472 276 C455 480 470 900 488 1059 C500 1150 660 1150 673 1059 C690 900 700 520 680 391 C760 400 980 430 1014 529 C900 330 650 300 576 368 C450 330 250 400 207 506" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" filter="url(#soft)"/></mask>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffd9bf" stop-opacity=".85"/><stop offset=".35" stop-color="#e9a27c" stop-opacity=".35"/><stop offset="1" stop-color="#e9a27c" stop-opacity="0"/></radialGradient>
         </defs>
-        <circle cx="150" cy="42" r="28" fill="url(#skin)" stroke="#3a4540"/>
-        <path d="M128 66 Q150 80 172 66 L176 84 Q215 88 246 108 Q262 120 258 150 L240 262 Q233 300 228 330 L230 420 L70 420 L72 330 Q67 300 60 262 L42 150 Q38 120 54 108 Q85 88 124 84 Z" fill="url(#skin)" stroke="#3a4540" stroke-width="1.5"/>
-        <path d="M150 88 V405" stroke="#3a4540" stroke-width="2" stroke-dasharray="3 7"/>
-        <path d="M92 120 Q112 150 104 190 M208 120 Q188 150 196 190" stroke="#3a4540" stroke-width="2" fill="none"/>
-        <path d="M110 330 Q150 345 190 330" stroke="#3a4540" stroke-width="2" fill="none"/>
-        <path id="trail" d="M95 112 C160 100 220 120 205 150 S110 170 100 205 S200 230 200 262 S100 290 110 320 S190 350 150 385" fill="none" stroke="#e9a27c" stroke-width="10" stroke-linecap="round" opacity=".28"/>
-        <g id="pts"></g>
-        <g id="hand"><circle r="34" fill="url(#glow)"/><ellipse rx="16" ry="21" fill="#f6c9ad" opacity=".95"/><ellipse cx="-11" cy="-18" rx="4" ry="8" fill="#f6c9ad" opacity=".95" transform="rotate(-20 -11 -18)"/></g>
+        <image href="media/back.jpg" width="1152" height="1440" preserveAspectRatio="xMidYMid slice" opacity=".38"/>
+        <image href="media/back.jpg" width="1152" height="1440" preserveAspectRatio="xMidYMid slice" mask="url(#lit)" style="filter:brightness(1.18) saturate(1.1)"/>
+        <g id="hand"><circle r="130" fill="url(#glow)"/><circle r="26" fill="none" stroke="#ffe3cf" stroke-width="5" opacity=".9"/><circle r="8" fill="#fff"/></g>
       </svg>
     </div>
   </div></div>
@@ -268,14 +264,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const hdr=document.getElementById('hdr'),bgv=document.getElementById('bgv'),ph=document.getElementById('ph'),pt=document.getElementById('pt'),dock=document.getElementById('dock');
-const how=document.getElementById('how'),trail=document.getElementById('trail'),hand=document.getElementById('hand'),pts=document.getElementById('pts'),bar=document.getElementById('bar');
+const how=document.getElementById('how'),trail=document.getElementById('trail'),hand=document.getElementById('hand'),bar=document.getElementById('bar');
 const steps=[...document.querySelectorAll('#steps li')];
 const L=trail.getTotalLength();
 trail.style.strokeDasharray=L;trail.style.strokeDashoffset=L;
-const dots=[.08,.2,.33,.46,.58,.7,.82,.94].map(f=>{const p=trail.getPointAtLength(L*f);return{f,x:p.x,y:p.y}});
-pts.innerHTML=dots.map(d=>`<circle cx="${d.x}" cy="${d.y}" r="5" fill="#3a4540"/>`).join('');
-const pc=[...pts.children];
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tp=0,cp=0,run=false;
 
 function frame(){
   const y=scrollY,vh=innerHeight;
@@ -284,17 +278,21 @@ function frame(){
   if(!red&&y<vh*1.2){const t=`translateY(${y*.35}px) scale(${1+y/vh*.12})`;bgv.style.transform=t;ph.style.transform=t;pt.style.transform=`translateY(${-y*.12}px)`}
   const r=how.getBoundingClientRect();
   let p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
-  const pos=trail.getPointAtLength(L*p);
-  const ang=Math.sin(p*40)*12;
-  hand.setAttribute('transform',`translate(${pos.x} ${pos.y}) rotate(${ang})`);
-  trail.style.strokeDashoffset=L*(1-p);
-  pc.forEach((c,i)=>{const on=p>=dots[i].f;c.setAttribute('fill',on?'#e9a27c':'#3a4540');c.setAttribute('r',on?7:5)});
-  const k=Math.min(steps.length-1,Math.floor(p*steps.length));
-  steps.forEach((s,i)=>s.classList.toggle('on',i===k));
-  bar.style.width=(p*100)+'%';
+  tp=p;if(!run){run=true;requestAnimationFrame(anim)}
   tick=false;
 }
 let tick=false;
+function anim(){
+  cp+=(tp-cp)*(red?1:.1);
+  if(Math.abs(tp-cp)<.0005)cp=tp;
+  const pos=trail.getPointAtLength(L*cp);
+  hand.setAttribute('transform',`translate(${pos.x} ${pos.y})`);
+  trail.style.strokeDashoffset=L*(1-cp);
+  const k=Math.min(steps.length-1,Math.floor(cp*steps.length));
+  steps.forEach((s,i)=>s.classList.toggle('on',i===k));
+  bar.style.width=(cp*100)+'%';
+  if(cp!==tp)requestAnimationFrame(anim);else run=false;
+}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);frame();
 
